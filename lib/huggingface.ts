@@ -1,6 +1,6 @@
 const HF_ROUTER_URL = 'https://router.huggingface.co/v1';
 const HF_INFERENCE_URL = 'https://router.huggingface.co/hf-inference/models';
-const TEXT_MODEL = 'mistralai/Mistral-7B-Instruct-v0.2';
+const TEXT_MODEL = 'meta-llama/Llama-3.1-8B-Instruct';
 const WHISPER_MODEL = 'openai/whisper-large-v3';
 
 export async function queryTextModel(prompt: string): Promise<string> {
