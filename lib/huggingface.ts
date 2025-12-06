@@ -1,4 +1,4 @@
-const HF_API_URL = 'https://api-inference.huggingface.co/models';
+const HF_API_URL = 'https://router.huggingface.co/hf-inference/models';
 const TEXT_MODEL = 'mistralai/Mistral-7B-Instruct-v0.2';
 const WHISPER_MODEL = 'openai/whisper-large-v3';
 
