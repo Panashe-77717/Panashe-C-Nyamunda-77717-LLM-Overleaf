@@ -47,7 +47,6 @@ Your response MUST be valid JSON with this exact structure:
 Guidelines for Mermaid syntax:
 
 USE CASE DIAGRAM (flowchart LR):
-\`\`\`
 flowchart LR
     subgraph Actors
         A[Actor Name]
@@ -58,10 +57,8 @@ flowchart LR
     end
     A --> UC1
     A --> UC2
-\`\`\`
 
 ACTIVITY DIAGRAM (flowchart TD):
-\`\`\`
 flowchart TD
     A([Start]) --> B[Activity 1]
     B --> C{Decision}
@@ -69,17 +66,14 @@ flowchart TD
     C -->|No| E[Activity 3]
     D --> F([End])
     E --> F
-\`\`\`
 
 CLASS DIAGRAM:
-\`\`\`
 classDiagram
     class ClassName {
         +String attribute
         +method() ReturnType
     }
     ClassA --> ClassB : relationship
-\`\`\`
 
 IMPORTANT:
 - Generate complete, syntactically correct Mermaid.js code

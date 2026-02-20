@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckCircle, AlertTriangle, Target, Shield } from 'lucide-react';
+import { CheckCircle, AlertTriangle, Target, Shield, Download } from 'lucide-react';
 import type { AnalysisResult } from '@/types';
 
 interface AnalysisDisplayProps {
@@ -17,10 +17,33 @@ export default function AnalysisDisplay({ result }: AnalysisDisplayProps) {
     }
   };
 
+  const handleDownload = () => {
+    const dataStr = JSON.stringify(result, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `analysis_requirements_${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-6">
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <h3 className="font-semibold text-blue-900 mb-2">Summary</h3>
+        <div className="flex justify-between items-start mb-2">
+          <h3 className="font-semibold text-blue-900">Summary</h3>
+          <button
+            onClick={handleDownload}
+            className="flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-800 bg-blue-100 hover:bg-blue-200 px-3 py-1.5 rounded-md transition-colors"
+            title="Download Analysis as JSON"
+          >
+            <Download className="w-3.5 h-3.5" />
+            Download JSON
+          </button>
+        </div>
         <p className="text-blue-800">{result.summary}</p>
       </div>
 
